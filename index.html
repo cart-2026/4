@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>کارت دعوت عروسی</title>
+
+  <!-- فونت (اگر اینترنت ندارید حذفش کنید) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --glass: rgba(255,255,255,.16);
+      --glass2: rgba(255,255,255,.10);
+      --stroke: rgba(255,255,255,.20);
+      --text: #fff;
+      --muted: rgba(255,255,255,.80);
+      --accent: #ffd7e6;
+      --accent2: #f7c6ff;
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Vazirmatn", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      overflow-x:hidden;
+      background:#000;
+    }
+
+    /* پس‌زمینه */
+    .bg{
+      position:fixed; inset:0;
+      background:
+        radial-gradient(1200px 900px at 10% 10%, rgba(255, 203, 226,.25), transparent 60%),
+        radial-gradient(900px 700px at 90% 20%, rgba(210, 255, 249,.18), transparent 60%),
+        radial-gradient(900px 700px at 70% 90%, rgba(255, 220, 160,.18), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.80)),
+        url("assets/hero.jpg");
+      background-size: cover;
+      background-position: center;
+      filter:saturate(1.1);
+      transform:scale(1.05);
+    }
+    .bg::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(900px 700px at 50% 40%, rgba(0,0,0,.15), rgba(0,0,0,.75));
+    }
+
+    /* گل‌های شناور */
+    .float-layer{position:fixed; inset:0; pointer-events:none; overflow:hidden}
+    .flower{
+      position:absolute;
+      opacity:0;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.35));
+      animation: rise linear forwards;
+      will-change: transform, opacity;
+    }
+    .flower::before{
+      content:"🌸"; /* اگر رز می‌خوای: 🌹 */
+      display:block;
+      line-height: 1;
+    }
+
+    @keyframes rise{
+      0%   { transform: translateY(30px) translateX(0) rotate(0deg) scale(.85); opacity:0 }
+      10%  { opacity:.95 }
+      50%  { transform: translateY(-60vh) translateX(16px) rotate(12deg) scale(1.05); }
+      100% { transform: translateY(-120vh) translateX(-16px) rotate(-10deg) scale(1.2); opacity:0 }
+    }
+
+    /* کانتینر */
+    .wrap{
+      position:relative;
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px 16px;
+    }
+
+    .card{
+      width:min(980px, 100%);
+      border-radius:28px;
+      background: linear-gradient(180deg, var(--glass), var(--glass2));
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:18px 18px 0 18px;
+    }
+
+    .badge{
+      font-size:12px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      color:var(--muted);
+    }
+
+    .music{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .btn{
+      border:0;
+      cursor:pointer;
+      color:var(--text);
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      padding:10px 12px;
+      border-radius:14px;
+      transition:.2s transform, .2s background;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background:rgba(255,255,255,.16); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn.primary{
+      background: linear-gradient(90deg, rgba(255,215,230,.25), rgba(210,255,249,.20));
+      border:1px solid rgba(255,255,255,.22);
+    }
+
+    .content{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      padding:18px;
+    }
+    @media (max-width: 860px){
+      .content{ grid-template-columns:1fr; }
+    }
+
+    .pane{
+      border-radius:22px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      padding:18px;
+    }
+
+    .title{
+      margin:8px 0 0;
+      font-size:34px;
+      letter-spacing:.5px;
+      line-height:1.25;
+      text-shadow: 0 18px 55px rgba(0,0,0,.45);
+      opacity:0;
+      transform: translateY(10px);
+      animation: in .9s ease forwards;
+    }
+    .subtitle{
+      margin:10px 0 0;
+      font-size:15px;
+      color:var(--muted);
+      line-height:1.9;
+      opacity:0;
+      transform: translateY(10px);
+      animation: in .9s ease .12s forwards;
+    }
+
+    .names{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+      align-items:center;
+      opacity:0;
+      transform: translateY(10px);
+      animation: in .9s ease .22s forwards;
+    }
+    .names .chip{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      font-weight:600;
+    }
+    .names .and{
+      opacity:.9;
+      font-size:18px;
+    }
+
+    .info{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      opacity:0;
+      transform: translateY(10px);
+      animation: in .9s ease .32s forwards;
+    }
+    @media (max-width: 520px){
+      .info{ grid-template-columns:1fr; }
+    }
+    .item{
+      padding:12px 14px;
+      border-radius:18px;
+      background:rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .item .k{font-size:12px; color:var(--muted)}
+    .item .v{margin-top:6px; font-size:15px; font-weight:600}
+
+    .actions{
+      margin-top:14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      opacity:0;
+      transform: translateY(10px);
+      animation: in .9s ease .42s forwards;
+    }
+
+    /* گالری */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:10px;
+    }
+    .shot{
+      border-radius:18px;
+      overflow:hidden;
+      position:relative;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.22);
+      aspect-ratio: 4 / 3;
+      cursor:pointer;
+    }
+    .shot img{
+      width:100%; height:100%;
+      object-fit:cover;
+      transform:scale(1.02);
+      transition:.25s transform, .25s filter;
+      filter:saturate(1.05) contrast(1.02);
+    }
+    .shot:hover img{ transform:scale(1.08); filter:saturate(1.2) contrast(1.08); }
+    .shot::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.35));
+      opacity:.85;
+    }
+
+    .note{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.9;
+    }
+
+    /* مودال عکس */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(0,0,0,.75);
+      z-index:50;
+      padding:18px;
+    }
+    .modal.open{display:flex}
+    .modal .frame{
+      width:min(980px, 100%);
+      border-radius:22px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 30px 120px rgba(0,0,0,.55);
+      background:#000;
+      position:relative;
+    }
+    .modal img{width:100%; height:auto; display:block}
+    .close{
+      position:absolute;
+      top:12px; left:12px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      color:#fff;
+      border-radius:14px;
+      padding:10px 12px;
+      cursor:pointer;
+    }
+
+    @keyframes in{
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* فوتر */
+    .footer{
+      padding:0 18px 18px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:10px;
+      color:rgba(255,255,255,.75);
+      font-size:12px;
+    }
+    .sep{opacity:.65}
+  </style>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="float-layer" aria-hidden="true" id="floatLayer"></div>
+
+  <div class="wrap">
+    <main class="card">
+      <div class="topbar">
+        <div class="badge">به نام خدا ✦ جشن پیوندمان</div>
+
+        <div class="music">
+          <button class="btn" id="musicBtn" type="button" aria-label="پخش یا قطع موسیقی">
+            <span id="musicIcon">▶</span>
+            <span id="musicText">پخش آهنگ</span>
+          </button>
+          <button class="btn" id="muteBtn" type="button" aria-label="کم/زیاد کردن صدا">🔊</button>
+        </div>
+      </div>
+
+      <section class="content">
+        <!-- سمت چپ: متن -->
+        <div class="pane">
+          <h1 class="title">دعوتنامه‌ی جشن عروسی</h1>
+          <p class="subtitle">
+            با نهایت افتخار و شادی، از شما عزیزان دعوت می‌کنیم تا در جشن پیوند ما همراه‌مان باشید
+            و این شب به‌یادماندنی را با حضورتان زیباتر کنید.
+          </p>
+
+          <div class="names">
+            <div class="chip" id="groomName">محمد</div>
+            <div class="and">و</div>
+            <div class="chip" id="brideName">زهرا</div>
+          </div>
+
+          <div class="info">
+            <div class="item">
+              <div class="k">تاریخ</div>
+              <div class="v" id="dateText">جمعه ۲۰ فروردین ۱۴۰۵</div>
+            </div>
+            <div class="item">
+              <div class="k">ساعت</div>
+              <div class="v" id="timeText">۱۹:۳۰</div>
+            </div>
+            <div class="item">
+              <div class="k">مکان</div>
+              <div class="v" id="placeText">تالار رویال — تهران</div>
+            </div>
+            <div class="item">
+              <div class="k">آدرس</div>
+              <div class="v" id="addressText">تهران، … (اینجا آدرس کامل را بنویسید)</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a class="btn primary" id="mapBtn" target="_blank" rel="noreferrer">📍 مسیر‌یابی</a>
+            <button class="btn" id="copyBtn" type="button">📋 کپی آدرس</button>
+            <button class="btn" id="shareBtn" type="button">🔗 اشتراک‌گذاری</button>
+          </div>
+
+          <div class="note">
+            نکته: برای پخش موسیقی ممکن است نیاز باشد یک‌بار روی «پخش آهنگ» کلیک کنید (قوانین مرورگر).
+          </div>
+        </div>
+
+        <!-- سمت راست: گالری -->
+        <div class="pane">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+            <div style="font-weight:700;">گالری</div>
+            <div style="font-size:12px; color:var(--muted);">برای بزرگنمایی روی عکس بزنید</div>
+          </div>
+
+          <div class="gallery" id="gallery">
+            <div class="shot"><img src="6.jpg" alt="عکس ۱"></div>
+            <div class="shot"><img src="2.jpg" alt="عکس ۲"></div>
+            <div class="shot"><img src="5.jpg" alt="عکس ۳"></div>
+            <div class="shot"><img src="4.jpg" alt="عکس ۴"></div>
+          </div>
+
+          <div class="note" style="margin-top:12px">
+            اگر دوست دارید حرفه‌ای‌تر شود، می‌توانیم QR کدِ لوکیشن هم اضافه کنیم.
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        <div>با افتخار منتظر دیدارتان هستیم ✨</div>
+        <div class="sep">طراحی کارت: نسخه وب</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- مودال -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="نمایش تصویر">
+    <div class="frame">
+      <button class="close" id="closeModal" type="button">✕ بستن</button>
+      <img id="modalImg" src="" alt="تصویر بزرگ" />
+    </div>
+  </div>
+
+  <!-- آهنگ -->
+  <audio id="bgm" preload="auto" loop>
+    <source src="ahmadvand.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // ---------- تنظیمات شما ----------
+    const MAP_LINK = "https://maps.google.com/?q=Tehran"; // لینک لوکیشن را اینجا بگذارید
+    const ADDRESS_TEXT = document.getElementById("addressText").textContent;
+
+    // ---------- موسیقی ----------
+    const audio = document.getElementById("bgm");
+    const musicBtn = document.getElementById("musicBtn");
+    const muteBtn  = document.getElementById("muteBtn");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicText = document.getElementById("musicText");
+    let isPlaying = false;
+
+    function setUI(){
+      musicIcon.textContent = isPlaying ? "⏸" : "▶";
+      musicText.textContent = isPlaying ? "قطع آهنگ" : "پخش آهنگ";
+      muteBtn.textContent = audio.muted ? "🔇" : "🔊";
+    }
+
+    async function playAudio(){
+      try{
+        await audio.play();
+        isPlaying = true;
+        setUI();
+      }catch(e){
+        isPlaying = false;
+        setUI();
+      }
+    }
+
+    function pauseAudio(){
+      audio.pause();
+      isPlaying = false;
+      setUI();
+    }
+
+    musicBtn.addEventListener("click", async () => {
+      if(!isPlaying) await playAudio();
+      else pauseAudio();
+    });
+
+    muteBtn.addEventListener("click", () => {
+      audio.muted = !audio.muted;
+      setUI();
+    });
+
+    window.addEventListener("load", () => {
+      setTimeout(playAudio, 350);
+      setUI();
+    });
+
+    // ---------- دکمه‌ها ----------
+    const mapBtn = document.getElementById("mapBtn");
+    mapBtn.href = MAP_LINK;
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(ADDRESS_TEXT);
+        alert("آدرس کپی شد ✅");
+      }catch{
+        alert("کپی نشد. لطفاً دستی انتخاب و کپی کنید.");
+      }
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: document.title,
+        text: "کارت دعوت عروسی ✨",
+        url: location.href
+      };
+      if(navigator.share){
+        try{ await navigator.share(shareData); }catch(e){}
+      }else{
+        try{
+          await navigator.clipboard.writeText(location.href);
+          alert("لینک کارت کپی شد ✅");
+        }catch{
+          alert("مرورگر شما Share ندارد. لینک را دستی کپی کنید.");
+        }
+      }
+    });
+
+    // ---------- گالری / مودال ----------
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const closeModal = document.getElementById("closeModal");
+
+    document.getElementById("gallery").addEventListener("click", (e) => {
+      const img = e.target.closest("img");
+      if(!img) return;
+      modalImg.src = img.src;
+      modal.classList.add("open");
+    });
+
+    function hideModal(){
+      modal.classList.remove("open");
+      modalImg.src = "";
+    }
+    closeModal.addEventListener("click", hideModal);
+    modal.addEventListener("click", (e) => { if(e.target === modal) hideModal(); });
+    window.addEventListener("keydown", (e) => { if(e.key === "Escape") hideModal(); });
+
+    // ---------- افکت گل‌ها ----------
+    const layer = document.getElementById("floatLayer");
+
+    function spawnFlower(){
+      const f = document.createElement("div");
+      f.className = "flower";
+
+      const left = Math.random() * 100;          // پراکندگی عرض
+      const dur  = 6 + Math.random() * 7;        // مدت حرکت
+      const size = 16 + Math.random() * 22;      // اندازه گل
+      const rot  = (Math.random() * 80) - 40;    // چرخش اولیه
+
+      f.style.left = left + "vw";
+      f.style.bottom = (-24) + "px";
+      f.style.animationDuration = dur + "s";
+      f.style.fontSize = size + "px";
+      f.style.transform = `rotate(${rot}deg)`;
+
+      layer.appendChild(f);
+      setTimeout(() => f.remove(), (dur * 1000) + 350);
+    }
+
+    // تعداد/سرعت گل‌ها
+    setInterval(spawnFlower, 520);
+  </script>
+</body>
+</html>
